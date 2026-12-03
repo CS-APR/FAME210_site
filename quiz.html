@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Portfolio | Quiz </title>
+    <!-- The style.css file allows you to change the look of your web pages.
+         If you include the next line in all your web pages, they will all share the same look.
+         This makes it easier to make new pages for your site. -->
+    <link href="style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="container">
+      <div id="headerContainer"></div>
+
+      <div id="bodyContainer">
+        <div id="quizContainer">
+            <div id="quiz">
+                <h2>Quiz</h2>
+                <p>Test your knowledge of the content on this site with this quiz!</p>
+                <form id="quizForm">
+                    <label for="q1">1. What is my degree going to be in?</label><br>
+                    <input type="radio" id="q11" name="q1" value="correct"> <label for="q11">Computer Science</label><br>
+                    <input type="radio" id="q12" name="q1" value="incorrect"> <label for="q12">Applied Computing</label><br>
+                    <input type="radio" id="q13" name="q1" value="incorrect"> <label for="q13">Game Development</label><br>
+                    <input type="radio" id="q14" name="q1" value="incorrect"> <label for="q14">Creative Writing</label><br><br>
+
+                    <label for="q2">2. What is one coding language I know?</label><br>
+                    <input type="text" id="q2" name="q2"><br><br>
+
+                    <label for="q3">3. What is it I want to make a career of?</label><br>
+                    <input type="radio" id="q31" name="q3" value="incorrect"> <label for="q31">Journalism</label><br>
+                    <input type="radio" id="q32" name="q3" value="correct"> <label for="q32">Game Development</label><br>
+                    <input type="radio" id="q33" name="q3" value="incorrect"> <label for="q33">Art</label><br>
+                    <input type="radio" id="q34" name="q3" value="incorrect"> <label for="q34">Writing</label><br><br>
+
+                    <label for="q4">4. What is one of my hobbies?</label><br>
+                    <input type="text" id="q4" name="q4"><br><br>
+
+                    <input type="submit" id="submitBtn" value="Submit">
+                </form>
+            </div>
+            <div id="results">
+                <h2>Results</h2>
+                <p id="score"></p>
+                <div id="resultImageContainer">
+                    <img id="resultImage" src="images/present.jpg">
+                </div>
+            </div>
+        </div>
+      </div> <!-- end bodyContainer-->
+
+      <div id="footerContainer"></div>
+    </div> <!-- end container-->
+  </body>
+  <script src="main.js"></script>
+  <script>
+    loadPage();
+
+    document.getElementById("submitBtn").addEventListener("click", function(e) {
+        e.preventDefault();
+
+        let questions = ["q1", "q2", "q3", "q4"];
+        let score = 0;
+
+        const scoreElement = document.getElementById("score");
+
+        for (let i = 0; i < questions.length; i++) {
+            let userAnswer = document.querySelector(`input[name="${questions[i]}"]:checked`) || document.getElementById(questions[i]).value.trim() !== "";
+            if (!userAnswer) {
+                alert(`Please answer question ${i + 1}`);
+                return;
+            }
+            let textAnswer = "";
+            if (questions[i] === "q2" || questions[i] === "q4") {
+                textAnswer = document.getElementById(questions[i]).value.trim();
+            }
+            let correctAnswer = (questions[i] === "q1" && userAnswer.value === "correct") || 
+                                (questions[i] === "q2" && (textAnswer.toLowerCase() === "java" 
+                                                            || textAnswer.toLowerCase() === "html" 
+                                                            || textAnswer.toLowerCase() === "c++" 
+                                                            || textAnswer.toLowerCase() === "python" 
+                                                            || textAnswer.toLowerCase() === "javascript"
+                                                            || textAnswer.toLowerCase() === "css")) || 
+                                (questions[i] === "q3" && userAnswer.value === "correct") || 
+                                (questions[i] === "q4" && (textAnswer.toLowerCase() === "reading" 
+                                                            || textAnswer.toLowerCase() === "video games" 
+                                                            || textAnswer.toLowerCase() === "writing"));
+            if (correctAnswer) {
+                score++;
+            }
+        }
+        const img = document.getElementById("resultImage");
+        let scoretext = `You scored ${score} out of ${questions.length}`;
+        if (score === 0) {
+            scoretext += ". You didn't even look at the website did you?";
+            img.src = "images/grian-hermitcraft.gif";
+        } else if (score < 4) {
+            scoretext += ". Thats ok, you tried!";
+            img.src = "images/frieren-headpat.gif";
+        } else if (score === 4) {
+            scoretext += ". Wow! You really know your stuff!";
+            img.src = "images/good-job.gif";
+        }
+        scoreElement.innerText = scoretext;
+    });
+  </script>
+</html>
+ 

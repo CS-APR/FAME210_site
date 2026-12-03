@@ -1,0 +1,305 @@
+/* CSS is how you can add style to your website, such as colors, fonts, and positioning of your
+   HTML content. To learn how to do something, just try searching Google for questions like
+   "how to change link color." */
+
+body {
+  /*background-color: #eef5c4;*/
+  background-image: url(/images/animated_matrix_bg.gif);
+  color: black;
+  font-family: Verdana;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+#container {
+  width: 90%;
+  height: fit-content;
+  background-color: whitesmoke;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#headerContainer {
+  width: 100%;
+  height: fit-content;
+  text-align: center;
+
+  padding-top: 10px;
+}
+
+#headerImg {
+  margin-left: auto;
+  margin-right: auto;
+} 
+
+#navBar {
+  width: 95%;
+  gap: 50px;
+  display: flex;
+  justify-content: center; /* centers the navItem divs horizontally */
+  align-items: center; 
+
+  padding: 10px;
+  /*border-bottom: 3px dashed #0F8505;*/
+
+  margin-left: auto;
+  margin-right: auto;
+
+  flex-wrap: wrap;
+
+}
+
+@media (max-width: 800px) {
+  #navBar {
+    gap: 20px;
+  }
+}
+
+.navItem {
+  text-decoration: underline;
+  justify-self: center;
+  border: 3px solid #0F8505;
+  border-radius: 15px;
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.navItem:hover {
+  background-color: lightgrey;
+}
+
+#bodyContainer {
+  width: 95%;
+  height: fit-content;
+
+  margin-top: 10px;
+  
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-top: 20px;
+  padding-bottom: 20px;
+
+  border-top: 3px dashed #0F8505;
+  border-bottom: 3px dashed #0F8505;
+}
+
+#about {
+  padding: 10px;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+  display: flex;
+  gap: 30px;
+}
+
+#aboutHead {
+  width: 100%;
+  height: fit-content;
+  font-weight: bold;
+  font-size: 15pt;
+  border-bottom: 1px solid #0F8505;
+
+  margin-bottom: 5px;
+}
+
+@media (max-width: 1100px) {
+  #about {
+    display: grid;
+    grid-template-areas: 
+      "image"
+      "text";
+  }
+  #aboutImg {
+    grid-area: image;
+    text-align: center;
+  }
+  #aboutContent {
+    grid-area: text;
+  }
+}
+
+#about img {
+  border: 5px maroon solid;
+  border-radius: 150px;
+  width: 300px;
+}
+
+#aboutImg {
+  align-self: flex-start;
+}
+
+#aboutContent {
+  width: 100%
+}
+
+#footerContainer {
+  width: 95%;
+  margin-left: auto;
+  margin-right: auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  justify-content: center;
+
+  margin-top: 20px;
+  gap: 30px;
+}
+
+@media (max-width: 1100px) {
+  #footerContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.footerItem, .projectItem  {
+  margin-bottom: 15px;
+  border: 3px solid #0F8505;
+
+  border-radius: 15px;
+  padding: 5px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.footerItem h4 {
+  text-decoration: underline;
+}
+.footerItem ul li {
+  line-height: 2;
+}
+.footerItem ul li:hover {
+  line-height: 2;
+  color: darkslategray;
+  text-decoration: underline;
+}
+
+#projectContainer {
+  margin-top: 20px;
+  padding: 20px;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+}
+
+.projectItem {
+  height: 500px;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.projectItem img {
+  height: 500px;
+  position: absolute;
+  z-index: 0;
+}
+
+.projectItem h4 {
+  position: absolute;
+  color: burlywood;
+  left: 20px;
+  font-size: 20pt;
+  z-index: 2;
+}
+
+#writing img{
+  left: -100px;
+}
+
+#writing {
+  position: relative;
+  overflow: hidden;
+  border: 3px solid black;
+}
+
+.projectShadow {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.5);
+  height: 500px;
+  width: 100%;
+  
+  z-index: 1;
+  display: none;
+}
+
+.projectItem:hover .projectShadow, .projectItem:hover h4 {
+  display: block;
+  cursor: pointer;
+}
+
+.projectShadow p {
+  color: #0F8505;
+  background-color: white;
+  font-size: 20pt;
+  opacity: 0.8;
+
+  padding: 20px;
+  margin-top: 175px;
+}
+
+#quizContainer {
+  margin-top: 20px;
+  padding: 20px;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+#quiz {
+  margin: 10px;
+  padding: 20px;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+}
+
+#quiz form input, #quiz form label {
+  margin-top: 10px;
+
+}
+
+#results {
+  margin: 10px;
+  padding: 20px;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+}
+
+#results p {
+  font-size: 14pt;
+}
+
+#resultImageContainer {
+  width: 100%;
+  text-align: center;
+}
+
+#results img {
+  width: 90%;
+  height: auto;
+
+  outline: 3px solid #0F8505;
+  border-radius: 15px;
+
+  margin-left: auto;
+  margin-right: auto;
+  
+}
